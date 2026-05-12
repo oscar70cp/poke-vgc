@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-type-normal-500: #a8a878;
+  --color-type-fire-500: #f08030;
+  --color-type-water-500: #6890f0;
+  --color-type-electric-500: #f8d030;
+  --color-type-grass-500: #78c850;
+  --color-type-ice-500: #98d8d8;
+  --color-type-fighting-500: #c03028;
+  --color-type-poison-500: #a040a0;
+  --color-type-ground-500: #e0c068;
+  --color-type-flying-500: #a890f0;
+  --color-type-psychic-500: #f85888;
+  --color-type-bug-500: #a8b820;
+  --color-type-rock-500: #b8a038;
+  --color-type-ghost-500: #705898;
+  --color-type-dragon-500: #7038f8;
+  --color-type-dark-500: #705848;
+  --color-type-steel-500: #b8b8d0;
+  --color-type-fairy-500: #ee99ac;
+
+  --color-type-normal-300: color-mix(in oklch, var(--color-type-normal-500), white 35%);
+  --color-type-fire-300: color-mix(in oklch, var(--color-type-fire-500), white 35%);
+  --color-type-water-300: color-mix(in oklch, var(--color-type-water-500), white 35%);
+  --color-type-electric-300: color-mix(in oklch, var(--color-type-electric-500), white 35%);
+  --color-type-grass-300: color-mix(in oklch, var(--color-type-grass-500), white 35%);
+  --color-type-ice-300: color-mix(in oklch, var(--color-type-ice-500), white 35%);
+  --color-type-fighting-300: color-mix(in oklch, var(--color-type-fighting-500), white 35%);
+  --color-type-poison-300: color-mix(in oklch, var(--color-type-poison-500), white 35%);
+  --color-type-ground-300: color-mix(in oklch, var(--color-type-ground-500), white 35%);
+  --color-type-flying-300: color-mix(in oklch, var(--color-type-flying-500), white 35%);
+  --color-type-psychic-300: color-mix(in oklch, var(--color-type-psychic-500), white 35%);
+  --color-type-bug-300: color-mix(in oklch, var(--color-type-bug-500), white 35%);
+  --color-type-rock-300: color-mix(in oklch, var(--color-type-rock-500), white 35%);
+  --color-type-ghost-300: color-mix(in oklch, var(--color-type-ghost-500), white 35%);
+  --color-type-dragon-300: color-mix(in oklch, var(--color-type-dragon-500), white 35%);
+  --color-type-dark-300: color-mix(in oklch, var(--color-type-dark-500), white 35%);
+  --color-type-steel-300: color-mix(in oklch, var(--color-type-steel-500), white 35%);
+  --color-type-fairy-300: color-mix(in oklch, var(--color-type-fairy-500), white 35%);
+
+  --color-type-normal-700: color-mix(in oklch, var(--color-type-normal-500), black 30%);
+  --color-type-fire-700: color-mix(in oklch, var(--color-type-fire-500), black 30%);
+  --color-type-water-700: color-mix(in oklch, var(--color-type-water-500), black 30%);
+  --color-type-electric-700: color-mix(in oklch, var(--color-type-electric-500), black 30%);
+  --color-type-grass-700: color-mix(in oklch, var(--color-type-grass-500), black 30%);
+  --color-type-ice-700: color-mix(in oklch, var(--color-type-ice-500), black 30%);
+  --color-type-fighting-700: color-mix(in oklch, var(--color-type-fighting-500), black 30%);
+  --color-type-poison-700: color-mix(in oklch, var(--color-type-poison-500), black 30%);
+  --color-type-ground-700: color-mix(in oklch, var(--color-type-ground-500), black 30%);
+  --color-type-flying-700: color-mix(in oklch, var(--color-type-flying-500), black 30%);
+  --color-type-psychic-700: color-mix(in oklch, var(--color-type-psychic-500), black 30%);
+  --color-type-bug-700: color-mix(in oklch, var(--color-type-bug-500), black 30%);
+  --color-type-rock-700: color-mix(in oklch, var(--color-type-rock-500), black 30%);
+  --color-type-ghost-700: color-mix(in oklch, var(--color-type-ghost-500), black 30%);
+  --color-type-dragon-700: color-mix(in oklch, var(--color-type-dragon-500), black 30%);
+  --color-type-dark-700: color-mix(in oklch, var(--color-type-dark-500), black 30%);
+  --color-type-steel-700: color-mix(in oklch, var(--color-type-steel-500), black 30%);
+  --color-type-fairy-700: color-mix(in oklch, var(--color-type-fairy-500), black 30%);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.card-type-gradient {
+  background-color: var(--background);
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--card-type-1) 22%, var(--background)),
+    color-mix(in oklch, var(--card-type-2) 22%, var(--background))
+  );
 }
